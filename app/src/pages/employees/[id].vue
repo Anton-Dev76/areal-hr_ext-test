@@ -155,23 +155,18 @@
           </q-tab-panel>
 
           <q-tab-panel name="passport">
-            <div class="text-h6 q-mb-md">
-              Паспортные данные
-            </div>
-
-            <div class="text-grey-7">
-              Раздел находится в разработке.
-            </div>
+            <EmployeePassport
+              :key="employee.id"
+              :employee-id="employee.id"
+              :birth-date="employee.birthDate"
+            />
           </q-tab-panel>
 
           <q-tab-panel name="address">
-            <div class="text-h6 q-mb-md">
-              Адрес сотрудника
-            </div>
-
-            <div class="text-grey-7">
-              Раздел находится в разработке.
-            </div>
+            <EmployeeAddress
+              :key="employee.id"
+              :employee-id="employee.id"
+            />
           </q-tab-panel>
         </q-tab-panels>
       </q-card>
@@ -183,6 +178,8 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
+import EmployeePassport from '../../components/employees/EmployeePassport.vue';
+import EmployeeAddress from '../../components/employees/EmployeeAddress.vue';
 
 interface Employee {
   id: string;
