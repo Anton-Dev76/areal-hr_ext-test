@@ -2,6 +2,15 @@
   <q-layout view="hHh Lpr fFf">
     <q-header elevated class="bg-primary text-white">
       <q-toolbar>
+        <q-btn
+          flat
+          dense
+          round
+          icon="menu"
+          aria-label="Меню"
+          @click="leftDrawerOpen = !leftDrawerOpen"
+        />
+
         <q-toolbar-title>
           Areal HR
         </q-toolbar-title>
@@ -28,6 +37,16 @@
             Организации
           </q-item-section>
         </q-item>
+
+        <q-item clickable to="/departments">
+          <q-item-section avatar>
+            <q-icon name="account_tree" />
+          </q-item-section>
+
+          <q-item-section>
+            Отделы
+          </q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
@@ -42,4 +61,3 @@ import { ref } from 'vue';
 
 const leftDrawerOpen = ref(true);
 </script>
-
