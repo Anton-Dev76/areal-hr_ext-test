@@ -57,6 +57,16 @@
             Должности
           </q-item-section>
         </q-item>
+
+        <q-item clickable to="/employees">
+          <q-item-section avatar>
+            <q-icon name="people" />
+          </q-item-section>
+
+          <q-item-section>
+            Сотрудники
+          </q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
