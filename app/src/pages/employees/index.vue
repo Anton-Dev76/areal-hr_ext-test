@@ -44,6 +44,18 @@
             round
             dense
             color="primary"
+            icon="visibility"
+            :to="`/employees/${props.row.id}`"
+            aria-label="Открыть карточку сотрудника"
+          >
+            <q-tooltip>Открыть карточку</q-tooltip>
+          </q-btn>
+
+          <q-btn
+            flat
+            round
+            dense
+            color="primary"
             icon="edit"
             @click="openEditDialog(props.row)"
           >
