@@ -47,6 +47,16 @@
             Отделы
           </q-item-section>
         </q-item>
+
+        <q-item clickable to="/positions">
+          <q-item-section avatar>
+            <q-icon name="badge" />
+          </q-item-section>
+
+          <q-item-section>
+            Должности
+          </q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
