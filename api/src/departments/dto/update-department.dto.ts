@@ -1,19 +1,26 @@
-import { IsString, IsUUID, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsUUID,
+  IsOptional,
+  IsNotEmpty,
+  ValidateIf,
+} from 'class-validator';
 
 export class UpdateDepartmentDto {
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   name?: string;
 
   @IsString()
   @IsOptional()
   comment?: string;
 
+  @ValidateIf((_, value) => value !== undefined)
   @IsUUID()
-  @IsOptional()
   organizationId?: string;
 
   @IsUUID()
   @IsOptional()
-  parentId?: string;
+  parentId?: string | null;
 }

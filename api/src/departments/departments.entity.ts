@@ -17,8 +17,8 @@ export class Department {
   @Column()
   name: string;
 
-  @Column({ nullable: true })
-  comment: string;
+  @Column({ type: 'varchar', nullable: true })
+  comment: string | null;
 
   @Column({ name: 'organization_id' })
   organizationId: string;
@@ -27,12 +27,12 @@ export class Department {
   @JoinColumn({ name: 'organization_id' })
   organization: Organization;
 
-  @Column({ name: 'parent_id', nullable: true })
-  parentId: string;
+  @Column({ name: 'parent_id', type: 'uuid', nullable: true })
+  parentId: string | null;
 
   @ManyToOne(() => Department, { nullable: true })
   @JoinColumn({ name: 'parent_id' })
-  parent: Department;
+  parent: Department | null;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
@@ -40,6 +40,6 @@ export class Department {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
-  @Column({ name: 'deleted_at', nullable: true })
-  deletedAt: Date;
+  @Column({ name: 'deleted_at', type: 'timestamp', nullable: true })
+  deletedAt: Date | null;
 }

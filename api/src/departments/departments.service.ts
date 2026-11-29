@@ -24,6 +24,7 @@ export class DepartmentsService {
   findAll() {
     return this.repo.find({
       where: { deletedAt: IsNull() },
+      order: { name: 'ASC' },
     });
   }
 
@@ -70,7 +71,10 @@ export class DepartmentsService {
       }
     }
 
-    const dept = this.repo.create(data);
+    const dept = this.repo.create({
+      ...data,
+      parentId: data.parentId ?? null,
+    });
 
     return this.repo.save(dept);
   }
@@ -82,7 +86,9 @@ export class DepartmentsService {
       data.organizationId ?? dept.organizationId;
 
     const parentId =
-      data.parentId ?? dept.parentId;
+      data.parentId !== undefined
+        ? data.parentId
+        : dept.parentId;
 
     if (data.organizationId) {
       const org = await this.orgRepo.findOne({
@@ -126,10 +132,7 @@ export class DepartmentsService {
       await this.checkCycle(id, parentId);
     }
 
-    if (
-      data.organizationId &&
-      data.organizationId !== dept.organizationId
-    ) {
+    if (organizationId !== dept.organizationId) {
       const childrenCount = await this.repo.count({
         where: {
           parentId: id,
@@ -145,6 +148,9 @@ export class DepartmentsService {
     }
 
     Object.assign(dept, data);
+
+    dept.organizationId = organizationId;
+    dept.parentId = parentId;
 
     return this.repo.save(dept);
   }
