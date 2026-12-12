@@ -8,7 +8,7 @@ export class FileCategory {
   @Column()
   name: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'text', nullable: true })
   comment: string | null;
 
   @CreateDateColumn({ name: 'created_at' })

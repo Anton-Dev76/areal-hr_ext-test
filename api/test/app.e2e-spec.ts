@@ -4,7 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 
-describe('AppController (e2e)', () => {
+describe('API (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
@@ -16,11 +16,19 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('returns file categories from the database', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/file-categories')
       .expect(200)
-      .expect('Hello World!');
+      .expect((response) => {
+        expect(Array.isArray(response.body)).toBe(true);
+      });
+  });
+
+  it('rejects invalid category identifiers', () => {
+    return request(app.getHttpServer())
+      .get('/file-categories/not-a-uuid')
+      .expect(400);
   });
 
   afterEach(async () => {
