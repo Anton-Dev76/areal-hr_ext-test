@@ -32,6 +32,12 @@ export class HrOperation {
   @Column()
   type: string;
 
+  @Column({ type: 'numeric', precision: 12, scale: 2, nullable: true })
+  salary: string | null;
+
+  @Column({ name: 'deleted_at', type: 'timestamptz', nullable: true })
+  deletedAt: Date | null;
+
   @Column({ name: 'created_by', nullable: true })
   createdBy: string;
 

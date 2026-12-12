@@ -62,6 +62,7 @@
           indicator-color="primary"
           no-caps
         >
+          <q-tab name="operations" icon="work" label="Кадровые операции" />
           <q-tab name="files" icon="folder" label="Документы" />
           <q-tab
             name="general"
@@ -85,6 +86,9 @@
         <q-separator />
 
         <q-tab-panels v-model="tab" animated>
+          <q-tab-panel name="operations">
+            <EmployeeOperations :key="employee.id" :employee-id="employee.id" />
+          </q-tab-panel>
           <q-tab-panel name="files">
             <EmployeeFiles :key="employee.id" :employee-id="employee.id" />
           </q-tab-panel>
@@ -185,6 +189,7 @@ import { useQuasar } from 'quasar';
 import EmployeePassport from '../../components/employees/EmployeePassport.vue';
 import EmployeeAddress from '../../components/employees/EmployeeAddress.vue';
 import EmployeeFiles from '../../components/employees/EmployeeFiles.vue';
+import EmployeeOperations from '../../components/employees/EmployeeOperations.vue';
 
 interface Employee {
   id: string;
