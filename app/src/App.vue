@@ -24,6 +24,10 @@
       :width="240"
     >
       <q-list>
+        <q-item clickable to="/change-history">
+          <q-item-section avatar><q-icon name="history" /></q-item-section>
+          <q-item-section>История изменений</q-item-section>
+        </q-item>
         <q-item-label header>
           Управление персоналом
         </q-item-label>

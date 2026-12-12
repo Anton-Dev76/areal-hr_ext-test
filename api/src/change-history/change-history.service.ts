@@ -10,10 +10,10 @@ export class ChangeHistoryService {
     private readonly repo: Repository<ChangeHistory>,
   ) {}
 
-  findAll() { return this.repo.find(); }
+  findAll() { return this.repo.find({ order: { createdAt: 'DESC' }, take: 500 }); }
 
   findByEntity(entityType: string, entityId: string) {
-    return this.repo.find({ where: { entityType, entityId } });
+    return this.repo.find({ where: { entityType, entityId }, order: { createdAt: 'DESC' }, take: 500 });
   }
 
   async findOne(id: string) {
@@ -22,8 +22,4 @@ export class ChangeHistoryService {
     return record;
   }
 
-  create(data: Partial<ChangeHistory>) {
-    const record = this.repo.create(data);
-    return this.repo.save(record);
-  }
 }
