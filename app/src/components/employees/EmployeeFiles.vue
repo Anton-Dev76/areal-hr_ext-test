@@ -21,7 +21,7 @@
     <q-item v-if="!files.length && !loading"><q-item-section>Документов пока нет</q-item-section></q-item>
     <q-item v-for="file in files" :key="file.id">
       <q-item-section><q-item-label>{{ file.name }}</q-item-label><q-item-label caption>{{ categoryName(file.categoryId) }}</q-item-label></q-item-section>
-      <q-item-section side><div class="row"><q-btn flat round icon="download" aria-label="Скачать" :href="`${base}/files/${file.id}/download`" /><q-btn flat round color="negative" icon="delete" aria-label="Удалить" @click="confirmDelete(file)" /></div></q-item-section>
+      <q-item-section side><div class="row"><q-btn flat round icon="edit" aria-label="Переименовать" @click="renameFile(file)" /><q-btn flat round icon="download" aria-label="Скачать" :href="`${base}/files/${file.id}/download`" /><q-btn flat round color="negative" icon="delete" aria-label="Удалить" @click="confirmDelete(file)" /></div></q-item-section>
     </q-item>
   </q-list>
   <q-spinner v-if="loading" class="q-mt-md" />
@@ -95,6 +95,13 @@ async function upload() {
 }
 function confirmDelete(file: EmployeeFile) {
   $q.dialog({ title: 'Удалить документ?', message: file.name, cancel: true }).onOk(() => { void remove(file); });
+}
+function renameFile(file: EmployeeFile) {
+  $q.dialog({ title: 'Переименовать документ', prompt: { model: file.name, type: 'text', isValid: (value: string) => value.trim().length > 0 && value.trim().length <= 255 }, cancel: true }).onOk((value: string) => { void saveName(file, value); });
+}
+async function saveName(file: EmployeeFile, value: string) {
+  try { await request(`${base}/files/${file.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: value }) }); await load(); $q.notify({ type: 'positive', message: 'Название изменено' }); }
+  catch (e) { $q.notify({ type: 'negative', message: message(e) }); }
 }
 async function remove(file: EmployeeFile) {
   try { await request(`${base}/files/${file.id}`, { method: 'DELETE' }); await load(); $q.notify({ type: 'positive', message: 'Документ удалён' }); }

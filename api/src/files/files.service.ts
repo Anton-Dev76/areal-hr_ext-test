@@ -67,4 +67,10 @@ export class FilesService {
     file.deletedAt = new Date();
     return this.repo.save(file);
   }
+
+  async rename(id: string, name: string) {
+    const file = await this.findOne(id);
+    file.name = name;
+    return this.repo.save(file);
+  }
 }
