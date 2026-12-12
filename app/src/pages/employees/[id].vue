@@ -62,6 +62,7 @@
           indicator-color="primary"
           no-caps
         >
+          <q-tab name="files" icon="folder" label="Документы" />
           <q-tab
             name="general"
             icon="person"
@@ -84,6 +85,9 @@
         <q-separator />
 
         <q-tab-panels v-model="tab" animated>
+          <q-tab-panel name="files">
+            <EmployeeFiles :key="employee.id" :employee-id="employee.id" />
+          </q-tab-panel>
           <q-tab-panel name="general">
             <q-form @submit="saveEmployee">
               <div class="row q-col-gutter-md">
@@ -180,6 +184,7 @@ import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
 import EmployeePassport from '../../components/employees/EmployeePassport.vue';
 import EmployeeAddress from '../../components/employees/EmployeeAddress.vue';
+import EmployeeFiles from '../../components/employees/EmployeeFiles.vue';
 
 interface Employee {
   id: string;
