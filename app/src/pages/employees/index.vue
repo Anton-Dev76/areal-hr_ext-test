@@ -3,12 +3,7 @@
     <div class="row items-center justify-between q-mb-md">
       <div class="text-h5">Сотрудники</div>
 
-      <q-btn
-        color="primary"
-        icon="add"
-        label="Добавить сотрудника"
-        @click="openCreateDialog"
-      />
+      <q-btn color="primary" icon="add" label="Добавить сотрудника" @click="openCreateDialog" />
     </div>
 
     <q-table
@@ -24,13 +19,7 @@
       bordered
     >
       <template #top-right>
-        <q-input
-          v-model="search"
-          outlined
-          dense
-          clearable
-          placeholder="Поиск сотрудников"
-        >
+        <q-input v-model="search" outlined dense clearable placeholder="Поиск сотрудников">
           <template #append>
             <q-icon name="search" />
           </template>
@@ -51,25 +40,11 @@
             <q-tooltip>Открыть карточку</q-tooltip>
           </q-btn>
 
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="edit"
-            @click="openEditDialog(props.row)"
-          >
+          <q-btn flat round dense color="primary" icon="edit" @click="openEditDialog(props.row)">
             <q-tooltip>Редактировать</q-tooltip>
           </q-btn>
 
-          <q-btn
-            flat
-            round
-            dense
-            color="negative"
-            icon="delete"
-            @click="confirmDelete(props.row)"
-          >
+          <q-btn flat round dense color="negative" icon="delete" @click="confirmDelete(props.row)">
             <q-tooltip>Удалить</q-tooltip>
           </q-btn>
         </q-td>
@@ -80,35 +55,17 @@
       <q-card style="width: 500px; max-width: 95vw">
         <q-card-section>
           <div class="text-h6">
-            {{
-              editingId
-                ? 'Редактирование сотрудника'
-                : 'Добавление сотрудника'
-            }}
+            {{ editingId ? 'Редактирование сотрудника' : 'Добавление сотрудника' }}
           </div>
         </q-card-section>
 
         <q-form @submit="saveEmployee">
           <q-card-section class="q-gutter-md">
-            <q-input
-              v-model="form.lastName"
-              outlined
-              label="Фамилия *"
-              :rules="[requiredRule]"
-            />
+            <q-input v-model="form.lastName" outlined label="Фамилия *" :rules="[requiredRule]" />
 
-            <q-input
-              v-model="form.firstName"
-              outlined
-              label="Имя *"
-              :rules="[requiredRule]"
-            />
+            <q-input v-model="form.firstName" outlined label="Имя *" :rules="[requiredRule]" />
 
-            <q-input
-              v-model="form.middleName"
-              outlined
-              label="Отчество"
-            />
+            <q-input v-model="form.middleName" outlined label="Отчество" />
 
             <q-input
               v-model="form.birthDate"
@@ -122,19 +79,9 @@
           </q-card-section>
 
           <q-card-actions align="right">
-            <q-btn
-              flat
-              label="Отмена"
-              :disable="saving"
-              v-close-popup
-            />
+            <q-btn flat label="Отмена" :disable="saving" v-close-popup />
 
-            <q-btn
-              color="primary"
-              label="Сохранить"
-              type="submit"
-              :loading="saving"
-            />
+            <q-btn color="primary" label="Сохранить" type="submit" :loading="saving" />
           </q-card-actions>
         </q-form>
       </q-card>
@@ -222,8 +169,7 @@ const columns: QTableColumn<Employee>[] = [
     field: 'createdAt',
     align: 'left',
     sortable: true,
-    format: (value: string) =>
-      new Date(value).toLocaleDateString('ru-RU'),
+    format: (value: string) => new Date(value).toLocaleDateString('ru-RU'),
   },
   {
     name: 'actions',
@@ -256,10 +202,7 @@ function birthDateRule(value: string): boolean | string {
 
   const date = new Date(`${value}T00:00:00Z`);
 
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
     return 'Некорректная дата рождения';
   }
 
@@ -270,10 +213,7 @@ function birthDateRule(value: string): boolean | string {
   return true;
 }
 
-async function request(
-  url: string,
-  options?: RequestInit,
-): Promise<Response> {
+async function request(url: string, options?: RequestInit): Promise<Response> {
   const response = await fetch(url, options);
 
   if (!response.ok) {
@@ -292,10 +232,7 @@ async function request(
 function showError(error: unknown) {
   $q.notify({
     type: 'negative',
-    message:
-      error instanceof Error
-        ? error.message
-        : 'Произошла неизвестная ошибка',
+    message: error instanceof Error ? error.message : 'Произошла неизвестная ошибка',
   });
 }
 
@@ -355,26 +292,19 @@ async function saveEmployee() {
   };
 
   try {
-    await request(
-      isEditing
-        ? `${API_URL}/${editingId.value}`
-        : API_URL,
-      {
-        method: isEditing ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
+    await request(isEditing ? `${API_URL}/${editingId.value}` : API_URL, {
+      method: isEditing ? 'PUT' : 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-    );
+      body: JSON.stringify(body),
+    });
 
     dialogOpen.value = false;
 
     $q.notify({
       type: 'positive',
-      message: isEditing
-        ? 'Сотрудник обновлён'
-        : 'Сотрудник добавлен',
+      message: isEditing ? 'Сотрудник обновлён' : 'Сотрудник добавлен',
     });
 
     await loadEmployees();
@@ -386,11 +316,7 @@ async function saveEmployee() {
 }
 
 function confirmDelete(employee: Employee) {
-  const fullName = [
-    employee.lastName,
-    employee.firstName,
-    employee.middleName,
-  ]
+  const fullName = [employee.lastName, employee.firstName, employee.middleName]
     .filter(Boolean)
     .join(' ');
 

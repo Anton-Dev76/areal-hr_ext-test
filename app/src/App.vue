@@ -11,35 +11,24 @@
           @click="leftDrawerOpen = !leftDrawerOpen"
         />
 
-        <q-toolbar-title>
-          Areal HR
-        </q-toolbar-title>
+        <q-toolbar-title> Areal HR </q-toolbar-title>
       </q-toolbar>
     </q-header>
 
-    <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-      :width="240"
-    >
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered :width="240">
       <q-list>
         <q-item clickable to="/change-history">
           <q-item-section avatar><q-icon name="history" /></q-item-section>
           <q-item-section>История изменений</q-item-section>
         </q-item>
-        <q-item-label header>
-          Управление персоналом
-        </q-item-label>
+        <q-item-label header> Управление персоналом </q-item-label>
 
         <q-item clickable to="/organizations">
           <q-item-section avatar>
             <q-icon name="business" />
           </q-item-section>
 
-          <q-item-section>
-            Организации
-          </q-item-section>
+          <q-item-section> Организации </q-item-section>
         </q-item>
 
         <q-item clickable to="/departments">
@@ -47,9 +36,7 @@
             <q-icon name="account_tree" />
           </q-item-section>
 
-          <q-item-section>
-            Отделы
-          </q-item-section>
+          <q-item-section> Отделы </q-item-section>
         </q-item>
 
         <q-item clickable to="/positions">
@@ -57,9 +44,7 @@
             <q-icon name="badge" />
           </q-item-section>
 
-          <q-item-section>
-            Должности
-          </q-item-section>
+          <q-item-section> Должности </q-item-section>
         </q-item>
 
         <q-item clickable to="/employees">
@@ -67,9 +52,7 @@
             <q-icon name="people" />
           </q-item-section>
 
-          <q-item-section>
-            Сотрудники
-          </q-item-section>
+          <q-item-section> Сотрудники </q-item-section>
         </q-item>
       </q-list>
     </q-drawer>

@@ -3,17 +3,10 @@
     <div class="row items-center justify-between q-mb-lg">
       <div>
         <div class="text-h5 text-weight-bold">Организации</div>
-        <div class="text-grey-7">
-          Управление организациями
-        </div>
+        <div class="text-grey-7">Управление организациями</div>
       </div>
 
-      <q-btn
-        color="primary"
-        icon="add"
-        label="Добавить организацию"
-        @click="openCreateDialog"
-      />
+      <q-btn color="primary" icon="add" label="Добавить организацию" @click="openCreateDialog" />
     </div>
 
     <q-table
@@ -27,25 +20,11 @@
     >
       <template #body-cell-actions="props">
         <q-td :props="props">
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="edit"
-            @click="openEditDialog(props.row)"
-          >
+          <q-btn flat round dense color="primary" icon="edit" @click="openEditDialog(props.row)">
             <q-tooltip>Редактировать</q-tooltip>
           </q-btn>
 
-          <q-btn
-            flat
-            round
-            dense
-            color="negative"
-            icon="delete"
-            @click="confirmDelete(props.row)"
-          >
+          <q-btn flat round dense color="negative" icon="delete" @click="confirmDelete(props.row)">
             <q-tooltip>Удалить</q-tooltip>
           </q-btn>
         </q-td>
@@ -66,27 +45,15 @@
               v-model="form.name"
               outlined
               label="Название организации"
-              :rules="[
-                (value) => !!value?.trim() || 'Введите название',
-              ]"
+              :rules="[(value) => !!value?.trim() || 'Введите название']"
             />
 
-            <q-input
-              v-model="form.comment"
-              outlined
-              type="textarea"
-              label="Комментарий"
-            />
+            <q-input v-model="form.comment" outlined type="textarea" label="Комментарий" />
           </q-card-section>
 
           <q-card-actions align="right">
             <q-btn flat label="Отмена" v-close-popup />
-            <q-btn
-              color="primary"
-              label="Сохранить"
-              type="submit"
-              :loading="saving"
-            />
+            <q-btn color="primary" label="Сохранить" type="submit" :loading="saving" />
           </q-card-actions>
         </q-form>
       </q-card>
@@ -96,11 +63,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import {
-  Dialog,
-  Notify,
-  type QTableColumn,
-} from 'quasar';
+import { Dialog, Notify, type QTableColumn } from 'quasar';
 
 interface Organization {
   id: string;
@@ -185,11 +148,7 @@ async function loadOrganizations() {
 
     organizations.value = (await response.json()) as Organization[];
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось загрузить организации',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось загрузить организации');
   } finally {
     loading.value = false;
   }
@@ -218,9 +177,7 @@ async function saveOrganization() {
   try {
     const isEditing = editingId.value !== null;
 
-    const url = isEditing
-      ? `${API_URL}/${editingId.value}`
-      : API_URL;
+    const url = isEditing ? `${API_URL}/${editingId.value}` : API_URL;
 
     const response = await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
@@ -241,19 +198,13 @@ async function saveOrganization() {
 
     Notify.create({
       type: 'positive',
-      message: isEditing
-        ? 'Организация обновлена'
-        : 'Организация создана',
+      message: isEditing ? 'Организация обновлена' : 'Организация создана',
       position: 'top',
     });
 
     await loadOrganizations();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось сохранить организацию',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось сохранить организацию');
   } finally {
     saving.value = false;
   }
@@ -295,11 +246,7 @@ async function deleteOrganization(id: string) {
 
     await loadOrganizations();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось удалить организацию',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось удалить организацию');
   }
 }
 

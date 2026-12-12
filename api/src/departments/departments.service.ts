@@ -72,7 +72,9 @@ export class DepartmentsService {
     }
 
     const dept = this.repo.create({
-      ...data,
+      name: data.name,
+      comment: data.comment,
+      organizationId: data.organizationId,
       parentId: data.parentId ?? null,
     });
 

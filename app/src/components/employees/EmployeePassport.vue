@@ -1,42 +1,26 @@
 <template>
   <div>
-    <div class="text-h6 q-mb-md">
-      Паспортные данные
-    </div>
+    <div class="text-h6 q-mb-md">Паспортные данные</div>
 
     <div v-if="loading" class="flex flex-center q-pa-lg">
       <q-spinner color="primary" size="40px" />
     </div>
 
-    <q-banner
-      v-else-if="loadError"
-      rounded
-      class="bg-red-1 text-negative"
-    >
+    <q-banner v-else-if="loadError" rounded class="bg-red-1 text-negative">
       {{ loadError }}
 
       <template #action>
-        <q-btn
-          flat
-          color="negative"
-          label="Повторить"
-          @click="loadPassport"
-        />
+        <q-btn flat color="negative" label="Повторить" @click="loadPassport" />
       </template>
     </q-banner>
 
     <template v-else>
-      <q-banner
-        v-if="!passport"
-        rounded
-        class="bg-blue-1 text-primary q-mb-lg"
-      >
+      <q-banner v-if="!passport" rounded class="bg-blue-1 text-primary q-mb-lg">
         <template #avatar>
           <q-icon name="info" />
         </template>
 
-        Паспортные данные ещё не добавлены.
-        Заполните форму и нажмите «Сохранить».
+        Паспортные данные ещё не добавлены. Заполните форму и нажмите «Сохранить».
       </q-banner>
 
       <q-form @submit="savePassport">
@@ -114,20 +98,9 @@
         </div>
 
         <div class="row justify-end q-gutter-sm q-mt-lg">
-          <q-btn
-            flat
-            label="Сбросить"
-            :disable="saving"
-            @click="resetForm"
-          />
+          <q-btn flat label="Сбросить" :disable="saving" @click="resetForm" />
 
-          <q-btn
-            color="primary"
-            icon="save"
-            label="Сохранить"
-            type="submit"
-            :loading="saving"
-          />
+          <q-btn color="primary" icon="save" label="Сохранить" type="submit" :loading="saving" />
         </div>
       </q-form>
     </template>
@@ -186,18 +159,15 @@ function requiredRule(value: string): boolean | string {
 }
 
 function seriesRule(value: string): boolean | string {
-  return /^\d{4}$/.test(value) ||
-    'Серия должна содержать 4 цифры';
+  return /^\d{4}$/.test(value) || 'Серия должна содержать 4 цифры';
 }
 
 function numberRule(value: string): boolean | string {
-  return /^\d{6}$/.test(value) ||
-    'Номер должен содержать 6 цифр';
+  return /^\d{6}$/.test(value) || 'Номер должен содержать 6 цифр';
 }
 
 function divisionCodeRule(value: string): boolean | string {
-  return /^\d{3}-\d{3}$/.test(value) ||
-    'Введите код в формате 000-000';
+  return /^\d{3}-\d{3}$/.test(value) || 'Введите код в формате 000-000';
 }
 
 function issuedAtRule(value: string): boolean | string {
@@ -211,10 +181,7 @@ function issuedAtRule(value: string): boolean | string {
 
   const date = new Date(`${value}T00:00:00Z`);
 
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
     return 'Некорректная дата выдачи';
   }
 
@@ -234,14 +201,10 @@ function formatCreatedAt(value: string): string {
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : 'Произошла неизвестная ошибка';
+  return error instanceof Error ? error.message : 'Произошла неизвестная ошибка';
 }
 
-async function getResponseError(
-  response: Response,
-): Promise<string> {
+async function getResponseError(response: Response): Promise<string> {
   const data = await response.json().catch(() => null);
 
   return Array.isArray(data?.message)
@@ -283,19 +246,13 @@ async function loadPassport() {
   resetForm();
 
   try {
-    const response = await fetch(
-      `${API_URL}/employee/${id}`,
-    );
+    const response = await fetch(`${API_URL}/employee/${id}`);
 
     if (response.status === 404) {
-      const employeeResponse = await fetch(
-        `http://localhost:3000/employees/${id}`,
-      );
+      const employeeResponse = await fetch(`http://localhost:3000/employees/${id}`);
 
       if (!employeeResponse.ok) {
-        throw new Error(
-          await getResponseError(employeeResponse),
-        );
+        throw new Error(await getResponseError(employeeResponse));
       }
 
       if (version === loadVersion) {
@@ -355,18 +312,13 @@ async function savePassport() {
       };
 
   try {
-    const response = await fetch(
-      isEditing
-        ? `${API_URL}/employee/${id}`
-        : API_URL,
-      {
-        method: isEditing ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
+    const response = await fetch(isEditing ? `${API_URL}/employee/${id}` : API_URL, {
+      method: isEditing ? 'PUT' : 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-    );
+      body: JSON.stringify(body),
+    });
 
     if (!response.ok) {
       throw new Error(await getResponseError(response));
@@ -383,9 +335,7 @@ async function savePassport() {
 
     $q.notify({
       type: 'positive',
-      message: isEditing
-        ? 'Паспортные данные обновлены'
-        : 'Паспортные данные добавлены',
+      message: isEditing ? 'Паспортные данные обновлены' : 'Паспортные данные добавлены',
     });
   } catch (error) {
     $q.notify({

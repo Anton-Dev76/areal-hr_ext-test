@@ -13,11 +13,7 @@
       <q-spinner color="primary" size="40px" />
     </div>
 
-    <q-banner
-      v-else-if="loadError"
-      rounded
-      class="bg-red-1 text-negative"
-    >
+    <q-banner v-else-if="loadError" rounded class="bg-red-1 text-negative">
       <template #avatar>
         <q-icon name="error_outline" />
       </template>
@@ -25,62 +21,32 @@
       {{ loadError }}
 
       <template #action>
-        <q-btn
-          flat
-          color="negative"
-          label="Повторить"
-          @click="loadEmployee"
-        />
+        <q-btn flat color="negative" label="Повторить" @click="loadEmployee" />
       </template>
     </q-banner>
 
     <template v-else-if="employee">
       <div class="row items-center q-gutter-md q-mb-lg">
-        <q-avatar
-          size="64px"
-          color="primary"
-          text-color="white"
-          icon="person"
-        />
+        <q-avatar size="64px" color="primary" text-color="white" icon="person" />
 
         <div>
           <div class="text-h5">
             {{ fullName }}
           </div>
 
-          <div class="text-grey-7">
-            Карточка сотрудника
-          </div>
+          <div class="text-grey-7">Карточка сотрудника</div>
         </div>
       </div>
 
       <q-card flat bordered>
-        <q-tabs
-          v-model="tab"
-          align="left"
-          active-color="primary"
-          indicator-color="primary"
-          no-caps
-        >
+        <q-tabs v-model="tab" align="left" active-color="primary" indicator-color="primary" no-caps>
           <q-tab name="operations" icon="work" label="Кадровые операции" />
           <q-tab name="files" icon="folder" label="Документы" />
-          <q-tab
-            name="general"
-            icon="person"
-            label="Основные данные"
-          />
+          <q-tab name="general" icon="person" label="Основные данные" />
 
-          <q-tab
-            name="passport"
-            icon="badge"
-            label="Паспорт"
-          />
+          <q-tab name="passport" icon="badge" label="Паспорт" />
 
-          <q-tab
-            name="address"
-            icon="home"
-            label="Адрес"
-          />
+          <q-tab name="address" icon="home" label="Адрес" />
         </q-tabs>
 
         <q-separator />
@@ -114,11 +80,7 @@
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <q-input
-                    v-model="form.middleName"
-                    outlined
-                    label="Отчество"
-                  />
+                  <q-input v-model="form.middleName" outlined label="Отчество" />
                 </div>
 
                 <div class="col-12 col-md-6">
@@ -144,12 +106,7 @@
               </div>
 
               <div class="row justify-end q-gutter-sm q-mt-lg">
-                <q-btn
-                  flat
-                  label="Сбросить"
-                  :disable="saving"
-                  @click="resetForm"
-                />
+                <q-btn flat label="Сбросить" :disable="saving" @click="resetForm" />
 
                 <q-btn
                   color="primary"
@@ -171,10 +128,7 @@
           </q-tab-panel>
 
           <q-tab-panel name="address">
-            <EmployeeAddress
-              :key="employee.id"
-              :employee-id="employee.id"
-            />
+            <EmployeeAddress :key="employee.id" :employee-id="employee.id" />
           </q-tab-panel>
         </q-tab-panels>
       </q-card>
@@ -214,10 +168,7 @@ const route = useRoute();
 const API_URL = 'http://localhost:3000/employees';
 
 const employeeId = computed(() => {
-  const params = route.params as Record<
-    string,
-    string | string[]
-  >;
+  const params = route.params as Record<string, string | string[]>;
 
   const id = params.id;
 
@@ -246,11 +197,7 @@ const fullName = computed(() => {
     return '';
   }
 
-  return [
-    employee.value.lastName,
-    employee.value.firstName,
-    employee.value.middleName,
-  ]
+  return [employee.value.lastName, employee.value.firstName, employee.value.middleName]
     .filter(Boolean)
     .join(' ');
 });
@@ -270,10 +217,7 @@ function birthDateRule(value: string): boolean | string {
 
   const date = new Date(`${value}T00:00:00Z`);
 
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
     return 'Некорректная дата рождения';
   }
 
@@ -288,10 +232,7 @@ function formatCreatedAt(value: string): string {
   return new Date(value).toLocaleString('ru-RU');
 }
 
-async function request(
-  url: string,
-  options?: RequestInit,
-): Promise<Response> {
+async function request(url: string, options?: RequestInit): Promise<Response> {
   const response = await fetch(url, options);
 
   if (!response.ok) {
@@ -308,9 +249,7 @@ async function request(
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : 'Произошла неизвестная ошибка';
+  return error instanceof Error ? error.message : 'Произошла неизвестная ошибка';
 }
 
 function resetForm() {
@@ -374,16 +313,13 @@ async function saveEmployee() {
   };
 
   try {
-    const response = await request(
-      `${API_URL}/${id}`,
-      {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
+    const response = await request(`${API_URL}/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
       },
-    );
+      body: JSON.stringify(body),
+    });
 
     const updatedEmployee: Employee = await response.json();
 

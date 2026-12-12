@@ -6,12 +6,7 @@
         <div class="text-grey-7">Управление справочником должностей</div>
       </div>
 
-      <q-btn
-        color="primary"
-        icon="add"
-        label="Добавить должность"
-        @click="openCreateDialog"
-      />
+      <q-btn color="primary" icon="add" label="Добавить должность" @click="openCreateDialog" />
     </div>
 
     <q-table
@@ -42,25 +37,11 @@
 
       <template #body-cell-actions="props">
         <q-td :props="props">
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="edit"
-            @click="openEditDialog(props.row)"
-          >
+          <q-btn flat round dense color="primary" icon="edit" @click="openEditDialog(props.row)">
             <q-tooltip>Редактировать</q-tooltip>
           </q-btn>
 
-          <q-btn
-            flat
-            round
-            dense
-            color="negative"
-            icon="delete"
-            @click="confirmDelete(props.row)"
-          >
+          <q-btn flat round dense color="negative" icon="delete" @click="confirmDelete(props.row)">
             <q-tooltip>Удалить</q-tooltip>
           </q-btn>
         </q-td>
@@ -82,26 +63,14 @@
               outlined
               autofocus
               label="Название должности"
-              :rules="[
-                (value) => !!value?.trim() || 'Введите название должности',
-              ]"
+              :rules="[(value) => !!value?.trim() || 'Введите название должности']"
             />
           </q-card-section>
 
           <q-card-actions align="right">
-            <q-btn
-              flat
-              label="Отмена"
-              :disable="saving"
-              v-close-popup
-            />
+            <q-btn flat label="Отмена" :disable="saving" v-close-popup />
 
-            <q-btn
-              color="primary"
-              label="Сохранить"
-              type="submit"
-              :loading="saving"
-            />
+            <q-btn color="primary" label="Сохранить" type="submit" :loading="saving" />
           </q-card-actions>
         </q-form>
       </q-card>
@@ -145,8 +114,7 @@ const columns: QTableColumn<Position>[] = [
     field: 'createdAt',
     align: 'left',
     sortable: true,
-    format: (value: string) =>
-      value ? new Date(value).toLocaleDateString('ru-RU') : '—',
+    format: (value: string) => (value ? new Date(value).toLocaleDateString('ru-RU') : '—'),
   },
   {
     name: 'actions',
@@ -172,17 +140,11 @@ function showSuccess(message: string) {
   });
 }
 
-async function getErrorMessage(
-  response: Response,
-): Promise<string> {
+async function getErrorMessage(response: Response): Promise<string> {
   try {
     const data: unknown = await response.json();
 
-    if (
-      typeof data === 'object' &&
-      data !== null &&
-      'message' in data
-    ) {
+    if (typeof data === 'object' && data !== null && 'message' in data) {
       if (typeof data.message === 'string') {
         return data.message;
       }
@@ -210,11 +172,7 @@ async function loadPositions() {
 
     positions.value = (await response.json()) as Position[];
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось загрузить должности',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось загрузить должности');
   } finally {
     loading.value = false;
   }
@@ -245,9 +203,7 @@ async function savePosition() {
   try {
     const isEditing = editingId.value !== null;
 
-    const url = isEditing
-      ? `${API_URL}/positions/${editingId.value}`
-      : `${API_URL}/positions`;
+    const url = isEditing ? `${API_URL}/positions/${editingId.value}` : `${API_URL}/positions`;
 
     const response = await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
@@ -265,17 +221,11 @@ async function savePosition() {
 
     dialogOpen.value = false;
 
-    showSuccess(
-      isEditing ? 'Должность обновлена' : 'Должность создана',
-    );
+    showSuccess(isEditing ? 'Должность обновлена' : 'Должность создана');
 
     await loadPositions();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось сохранить должность',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось сохранить должность');
   } finally {
     saving.value = false;
   }
@@ -301,12 +251,9 @@ function confirmDelete(position: Position) {
 
 async function deletePosition(id: string) {
   try {
-    const response = await fetch(
-      `${API_URL}/positions/${id}`,
-      {
-        method: 'DELETE',
-      },
-    );
+    const response = await fetch(`${API_URL}/positions/${id}`, {
+      method: 'DELETE',
+    });
 
     if (!response.ok) {
       throw new Error(await getErrorMessage(response));
@@ -316,11 +263,7 @@ async function deletePosition(id: string) {
 
     await loadPositions();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось удалить должность',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось удалить должность');
   }
 }
 

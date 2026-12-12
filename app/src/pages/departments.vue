@@ -1,4 +1,3 @@
-
 <template>
   <q-page padding>
     <div class="row items-center justify-between q-mb-lg">
@@ -39,25 +38,11 @@
     >
       <template #body-cell-actions="props">
         <q-td :props="props">
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="edit"
-            @click="openEditDialog(props.row)"
-          >
+          <q-btn flat round dense color="primary" icon="edit" @click="openEditDialog(props.row)">
             <q-tooltip>Редактировать</q-tooltip>
           </q-btn>
 
-          <q-btn
-            flat
-            round
-            dense
-            color="negative"
-            icon="delete"
-            @click="confirmDelete(props.row)"
-          >
+          <q-btn flat round dense color="negative" icon="delete" @click="confirmDelete(props.row)">
             <q-tooltip>Удалить</q-tooltip>
           </q-btn>
         </q-td>
@@ -78,9 +63,7 @@
               v-model="form.name"
               outlined
               label="Название отдела"
-              :rules="[
-                (value) => !!value?.trim() || 'Введите название отдела',
-              ]"
+              :rules="[(value) => !!value?.trim() || 'Введите название отдела']"
             />
 
             <q-select
@@ -90,9 +73,7 @@
               emit-value
               map-options
               label="Организация"
-              :rules="[
-                (value) => !!value || 'Выберите организацию',
-              ]"
+              :rules="[(value) => !!value || 'Выберите организацию']"
               @update:model-value="form.parentId = null"
             />
 
@@ -108,28 +89,13 @@
               :disable="!form.organizationId"
             />
 
-            <q-input
-              v-model="form.comment"
-              outlined
-              type="textarea"
-              label="Комментарий"
-            />
+            <q-input v-model="form.comment" outlined type="textarea" label="Комментарий" />
           </q-card-section>
 
           <q-card-actions align="right">
-            <q-btn
-              flat
-              label="Отмена"
-              :disable="saving"
-              v-close-popup
-            />
+            <q-btn flat label="Отмена" :disable="saving" v-close-popup />
 
-            <q-btn
-              color="primary"
-              label="Сохранить"
-              type="submit"
-              :loading="saving"
-            />
+            <q-btn color="primary" label="Сохранить" type="submit" :loading="saving" />
           </q-card-actions>
         </q-form>
       </q-card>
@@ -192,8 +158,7 @@ const filteredDepartments = computed(() => {
   }
 
   return departments.value.filter(
-    (department) =>
-      department.organizationId === organizationFilter.value,
+    (department) => department.organizationId === organizationFilter.value,
   );
 });
 
@@ -206,19 +171,13 @@ function isInvalidParent(department: Department): boolean {
   const visited = new Set<string>();
 
   while (currentId) {
-    if (
-      currentId === editingId.value ||
-      visited.has(currentId)
-    ) {
+    if (currentId === editingId.value || visited.has(currentId)) {
       return true;
     }
 
     visited.add(currentId);
 
-    currentId =
-      departments.value.find(
-        (item) => item.id === currentId,
-      )?.parentId ?? null;
+    currentId = departments.value.find((item) => item.id === currentId)?.parentId ?? null;
   }
 
   return false;
@@ -228,8 +187,7 @@ const parentOptions = computed(() =>
   departments.value
     .filter(
       (department) =>
-        department.organizationId === form.value.organizationId &&
-        !isInvalidParent(department),
+        department.organizationId === form.value.organizationId && !isInvalidParent(department),
     )
     .map((department) => ({
       label: department.name,
@@ -238,11 +196,7 @@ const parentOptions = computed(() =>
 );
 
 function getOrganizationName(id: string): string {
-  return (
-    organizations.value.find(
-      (organization) => organization.id === id,
-    )?.name ?? 'Не найдена'
-  );
+  return organizations.value.find((organization) => organization.id === id)?.name ?? 'Не найдена';
 }
 
 function getDepartmentName(id: string | null): string {
@@ -250,11 +204,7 @@ function getDepartmentName(id: string | null): string {
     return '—';
   }
 
-  return (
-    departments.value.find(
-      (department) => department.id === id,
-    )?.name ?? 'Не найден'
-  );
+  return departments.value.find((department) => department.id === id)?.name ?? 'Не найден';
 }
 
 const columns: QTableColumn<Department>[] = [
@@ -309,17 +259,11 @@ function showSuccess(message: string) {
   });
 }
 
-async function getErrorMessage(
-  response: Response,
-): Promise<string> {
+async function getErrorMessage(response: Response): Promise<string> {
   try {
     const data: unknown = await response.json();
 
-    if (
-      typeof data === 'object' &&
-      data !== null &&
-      'message' in data
-    ) {
+    if (typeof data === 'object' && data !== null && 'message' in data) {
       if (typeof data.message === 'string') {
         return data.message;
       }
@@ -339,35 +283,24 @@ async function loadData() {
   loading.value = true;
 
   try {
-    const [organizationsResponse, departmentsResponse] =
-      await Promise.all([
-        fetch(`${API_URL}/organizations`),
-        fetch(`${API_URL}/departments`),
-      ]);
+    const [organizationsResponse, departmentsResponse] = await Promise.all([
+      fetch(`${API_URL}/organizations`),
+      fetch(`${API_URL}/departments`),
+    ]);
 
     if (!organizationsResponse.ok) {
-      throw new Error(
-        await getErrorMessage(organizationsResponse),
-      );
+      throw new Error(await getErrorMessage(organizationsResponse));
     }
 
     if (!departmentsResponse.ok) {
-      throw new Error(
-        await getErrorMessage(departmentsResponse),
-      );
+      throw new Error(await getErrorMessage(departmentsResponse));
     }
 
-    organizations.value =
-      (await organizationsResponse.json()) as Organization[];
+    organizations.value = (await organizationsResponse.json()) as Organization[];
 
-    departments.value =
-      (await departmentsResponse.json()) as Department[];
+    departments.value = (await departmentsResponse.json()) as Department[];
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось загрузить данные',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось загрузить данные');
   } finally {
     loading.value = false;
   }
@@ -415,9 +348,7 @@ async function saveDepartment() {
   try {
     const isEditing = editingId.value !== null;
 
-    const url = isEditing
-      ? `${API_URL}/departments/${editingId.value}`
-      : `${API_URL}/departments`;
+    const url = isEditing ? `${API_URL}/departments/${editingId.value}` : `${API_URL}/departments`;
 
     const response = await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
@@ -438,17 +369,11 @@ async function saveDepartment() {
 
     dialogOpen.value = false;
 
-    showSuccess(
-      isEditing ? 'Отдел обновлён' : 'Отдел создан',
-    );
+    showSuccess(isEditing ? 'Отдел обновлён' : 'Отдел создан');
 
     await loadData();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось сохранить отдел',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось сохранить отдел');
   } finally {
     saving.value = false;
   }
@@ -474,12 +399,9 @@ function confirmDelete(department: Department) {
 
 async function deleteDepartment(id: string) {
   try {
-    const response = await fetch(
-      `${API_URL}/departments/${id}`,
-      {
-        method: 'DELETE',
-      },
-    );
+    const response = await fetch(`${API_URL}/departments/${id}`, {
+      method: 'DELETE',
+    });
 
     if (!response.ok) {
       throw new Error(await getErrorMessage(response));
@@ -489,11 +411,7 @@ async function deleteDepartment(id: string) {
 
     await loadData();
   } catch (error) {
-    showError(
-      error instanceof Error
-        ? error.message
-        : 'Не удалось удалить отдел',
-    );
+    showError(error instanceof Error ? error.message : 'Не удалось удалить отдел');
   }
 }
 

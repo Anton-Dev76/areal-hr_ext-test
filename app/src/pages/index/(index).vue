@@ -5,8 +5,13 @@
     <div class="row q-col-gutter-md q-mt-md">
       <div v-for="item in sections" :key="item.to" class="col-12 col-sm-6 col-md-4">
         <q-card flat bordered class="full-height">
-          <q-card-section class="row items-center q-gutter-md"><q-icon :name="item.icon" color="primary" size="32px" /><div class="text-h6">{{ item.label }}</div></q-card-section>
-          <q-card-actions><q-btn flat color="primary" label="Открыть" :to="item.to" /></q-card-actions>
+          <q-card-section class="row items-center q-gutter-md"
+            ><q-icon :name="item.icon" color="primary" size="32px" />
+            <div class="text-h6">{{ item.label }}</div></q-card-section
+          >
+          <q-card-actions
+            ><q-btn flat color="primary" label="Открыть" :to="item.to"
+          /></q-card-actions>
         </q-card>
       </div>
     </div>

@@ -1,42 +1,26 @@
 <template>
   <div>
-    <div class="text-h6 q-mb-md">
-      Адрес сотрудника
-    </div>
+    <div class="text-h6 q-mb-md">Адрес сотрудника</div>
 
     <div v-if="loading" class="flex flex-center q-pa-lg">
       <q-spinner color="primary" size="40px" />
     </div>
 
-    <q-banner
-      v-else-if="loadError"
-      rounded
-      class="bg-red-1 text-negative"
-    >
+    <q-banner v-else-if="loadError" rounded class="bg-red-1 text-negative">
       {{ loadError }}
 
       <template #action>
-        <q-btn
-          flat
-          color="negative"
-          label="Повторить"
-          @click="loadAddress"
-        />
+        <q-btn flat color="negative" label="Повторить" @click="loadAddress" />
       </template>
     </q-banner>
 
     <template v-else>
-      <q-banner
-        v-if="!address"
-        rounded
-        class="bg-blue-1 text-primary q-mb-lg"
-      >
+      <q-banner v-if="!address" rounded class="bg-blue-1 text-primary q-mb-lg">
         <template #avatar>
           <q-icon name="info" />
         </template>
 
-        Адрес сотрудника ещё не добавлен.
-        Заполните форму и нажмите «Сохранить».
+        Адрес сотрудника ещё не добавлен. Заполните форму и нажмите «Сохранить».
       </q-banner>
 
       <q-form @submit="saveAddress">
@@ -62,39 +46,19 @@
           </div>
 
           <div class="col-12 col-md-6">
-            <q-input
-              v-model="form.street"
-              outlined
-              label="Улица"
-              :disable="saving"
-            />
+            <q-input v-model="form.street" outlined label="Улица" :disable="saving" />
           </div>
 
           <div class="col-12 col-md-6">
-            <q-input
-              v-model="form.house"
-              outlined
-              label="Дом"
-              :disable="saving"
-            />
+            <q-input v-model="form.house" outlined label="Дом" :disable="saving" />
           </div>
 
           <div class="col-12 col-md-6">
-            <q-input
-              v-model="form.building"
-              outlined
-              label="Корпус"
-              :disable="saving"
-            />
+            <q-input v-model="form.building" outlined label="Корпус" :disable="saving" />
           </div>
 
           <div class="col-12 col-md-6">
-            <q-input
-              v-model="form.apartment"
-              outlined
-              label="Квартира"
-              :disable="saving"
-            />
+            <q-input v-model="form.apartment" outlined label="Квартира" :disable="saving" />
           </div>
 
           <div v-if="address" class="col-12 col-md-6">
@@ -108,20 +72,9 @@
         </div>
 
         <div class="row justify-end q-gutter-sm q-mt-lg">
-          <q-btn
-            flat
-            label="Сбросить"
-            :disable="saving"
-            @click="resetForm"
-          />
+          <q-btn flat label="Сбросить" :disable="saving" @click="resetForm" />
 
-          <q-btn
-            color="primary"
-            icon="save"
-            label="Сохранить"
-            type="submit"
-            :loading="saving"
-          />
+          <q-btn color="primary" icon="save" label="Сохранить" type="submit" :loading="saving" />
         </div>
       </q-form>
     </template>
@@ -184,14 +137,10 @@ function formatCreatedAt(value: string): string {
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : 'Произошла неизвестная ошибка';
+  return error instanceof Error ? error.message : 'Произошла неизвестная ошибка';
 }
 
-async function getResponseError(
-  response: Response,
-): Promise<string> {
+async function getResponseError(response: Response): Promise<string> {
   const data = await response.json().catch(() => null);
 
   return Array.isArray(data?.message)
@@ -235,19 +184,13 @@ async function loadAddress() {
   resetForm();
 
   try {
-    const response = await fetch(
-      `${API_URL}/employee/${id}`,
-    );
+    const response = await fetch(`${API_URL}/employee/${id}`);
 
     if (response.status === 404) {
-      const employeeResponse = await fetch(
-        `http://localhost:3000/employees/${id}`,
-      );
+      const employeeResponse = await fetch(`http://localhost:3000/employees/${id}`);
 
       if (!employeeResponse.ok) {
-        throw new Error(
-          await getResponseError(employeeResponse),
-        );
+        throw new Error(await getResponseError(employeeResponse));
       }
 
       if (version === loadVersion) {
@@ -308,18 +251,13 @@ async function saveAddress() {
       };
 
   try {
-    const response = await fetch(
-      isEditing
-        ? `${API_URL}/employee/${id}`
-        : API_URL,
-      {
-        method: isEditing ? 'PUT' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
+    const response = await fetch(isEditing ? `${API_URL}/employee/${id}` : API_URL, {
+      method: isEditing ? 'PUT' : 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-    );
+      body: JSON.stringify(body),
+    });
 
     if (!response.ok) {
       throw new Error(await getResponseError(response));
@@ -336,9 +274,7 @@ async function saveAddress() {
 
     $q.notify({
       type: 'positive',
-      message: isEditing
-        ? 'Адрес сотрудника обновлён'
-        : 'Адрес сотрудника добавлен',
+      message: isEditing ? 'Адрес сотрудника обновлён' : 'Адрес сотрудника добавлен',
     });
   } catch (error) {
     $q.notify({
