@@ -102,6 +102,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/users': RouteRecordInfo<
+      '/users',
+      '/users',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
   }
 
   /**
@@ -192,6 +199,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/positions.vue': {
       routes:
         | '/positions'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/users.vue': {
+      routes:
+        | '/users'
       views:
         | never
       pathParamNames:

@@ -17,6 +17,10 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered :width="240">
       <q-list>
+        <q-item clickable to="/users">
+          <q-item-section avatar><q-icon name="manage_accounts" /></q-item-section>
+          <q-item-section>Пользователи</q-item-section>
+        </q-item>
         <q-item clickable to="/change-history">
           <q-item-section avatar><q-icon name="history" /></q-item-section>
           <q-item-section>История изменений</q-item-section>

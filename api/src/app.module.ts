@@ -12,6 +12,7 @@ import { FileCategoriesModule } from './file-categories/file-categories.module';
 import { FilesModule } from './files/files.module';
 import { HrOperationsModule } from './hr-operations/hr-operations.module';
 import { ChangeHistoryModule } from './change-history/change-history.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { ChangeHistoryModule } from './change-history/change-history.module';
     FilesModule,
     HrOperationsModule,
     ChangeHistoryModule,
+    UsersModule,
   ],
 })
 export class AppModule {}
