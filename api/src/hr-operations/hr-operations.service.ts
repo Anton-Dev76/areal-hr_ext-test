@@ -42,8 +42,10 @@ export class HrOperationsService {
       const positionId = data.type === 'fire' ? latest?.positionId : data.positionId;
       const salary = data.type === 'fire' ? latest?.salary : data.salary;
       if (!departmentId || !positionId || salary === undefined || salary === null) throw new BadRequestException('Укажите отдел, должность и зарплату');
-      if (!await manager.findOne(Department, { where: { id: departmentId, deletedAt: IsNull() } })) throw new NotFoundException('Отдел не найден');
-      if (!await manager.findOne(Position, { where: { id: positionId, deletedAt: IsNull() } })) throw new NotFoundException('Должность не найдена');
+      if (data.type !== 'fire') {
+        if (!await manager.findOne(Department, { where: { id: departmentId, deletedAt: IsNull() } })) throw new NotFoundException('Отдел не найден');
+        if (!await manager.findOne(Position, { where: { id: positionId, deletedAt: IsNull() } })) throw new NotFoundException('Должность не найдена');
+      }
       return repo.save(repo.create({ employeeId: data.employeeId, type: data.type, departmentId, positionId, salary: String(salary) }));
     });
   }
