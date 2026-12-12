@@ -1,6 +1,6 @@
 <template>
   <div class="text-h6 q-mb-md">Документы сотрудника</div>
-  <q-form class="row q-col-gutter-md items-start" @submit="upload">
+  <q-form ref="uploadForm" class="row q-col-gutter-md items-start" @submit="upload">
     <div class="col-12 col-md-4">
       <q-select v-model="categoryId" :options="categoryOptions" emit-value map-options outlined label="Категория *" :rules="[required]" />
     </div>
@@ -28,8 +28,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import { useQuasar } from 'quasar';
+import type { QForm } from 'quasar';
 
 interface Category { id: string; name: string }
 interface EmployeeFile { id: string; name: string; categoryId: string }
@@ -40,6 +41,7 @@ const categories = ref<Category[]>([]);
 const files = ref<EmployeeFile[]>([]);
 const categoryId = ref<string | null>(null);
 const selectedFile = ref<File | null>(null);
+const uploadForm = ref<QForm | null>(null);
 const name = ref('');
 const newCategory = ref('');
 const loading = ref(false);
@@ -86,7 +88,7 @@ async function upload() {
     data.append('employeeId', props.employeeId); data.append('categoryId', categoryId.value);
     data.append('name', name.value.trim()); data.append('file', selectedFile.value);
     await request(`${base}/files/upload`, { method: 'POST', body: data });
-    selectedFile.value = null; name.value = ''; await load();
+    selectedFile.value = null; name.value = ''; await nextTick(); uploadForm.value?.resetValidation(); await load();
     $q.notify({ type: 'positive', message: 'Файл загружен' });
   } catch (e) { $q.notify({ type: 'negative', message: message(e) }); }
   finally { saving.value = false; }
